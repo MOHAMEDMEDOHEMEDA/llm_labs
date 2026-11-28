@@ -19,10 +19,10 @@ This repo is the learning track. The capstone, an **iOS app backed by an LLM ser
 | 2 | Chat UIs, tools / function calling, multimodal | [FlightAI support assistant](week2-flightai/) | Tool schemas and argument checks from one Pydantic model, bounded tool loop, errors returned to the model, human confirmation for bookings, Gradio 6 UI, 27 offline tests | 🟨 Built; live run pending |
 | 3 | Open-source models (Hugging Face) | [Meeting minutes](week3-minutes/) | Runs on Ollama or Hugging Face, JSON repair loop for small models, long transcripts split with overlap, every decision and action item checked against the transcript, 34 offline tests | 🟨 Built; live run pending |
 | 4 | Model selection, code generation, evaluation | [Python → C++ porting benchmark](week4-codeport/) | Exact output checks on inputs the model never saw, timing measured from outside, compile and run limits, `-O3` instead of `-Ofast` (measured why), leaderboard with failure reasons, 18 tests that compile real C++ | 🟨 Built; live run pending |
-| 5 | Retrieval-augmented generation (RAG) | — | — | ⬜ Planned |
-| 6 | Fine-tuning a frontier model | — | — | ⬜ Planned |
-| 7 | QLoRA fine-tuning an open model | — | — | ⬜ Planned |
-| 8 | Agents and deployment | — | — | ⬜ Planned |
+| 5 | RAG | [Support handbook](week5-rag/) | Sparse retrieval, chunk-level citations and exact-quote validation | Built · offline retrieval and mocked generation tested |
+| 6 | Hosted supervised fine-tuning | [Ticket classifier](week6-tuning/) | JSONL export, job submission/status and held-out scoring | Built · hosted run pending |
+| 7 | Open-model QLoRA | [Ticket adapter](week7-qlora/) | Label-only loss and base/adapter comparison on the same holdout | Built · GPU run pending |
+| 8 | Agents and deployment | [Support handbook service](week8-agent/) | Bounded search loop, evidence checks, FastAPI and Docker packaging | Built · offline HTTP tests; hosted deployment pending |
 
 Status key: ⬜ planned · 🟨 in progress · ✅ done (has tests and a project README)
 
@@ -63,6 +63,10 @@ uv run python -m week1_brochure "Hugging Face" https://huggingface.co
 uv run python -m week2_flightai           # opens the FlightAI chat in your browser
 uv run python -m week3_minutes week3-minutes/samples/product-sync.txt   # needs Ollama
 uv run python -m week4_codeport           # needs a C++ compiler
+uv run python -m week5_rag "password reset"
+uv run python -m week6_tuning export tickets.jsonl
+uv run python -m week7_qlora --help       # GPU setup in week7-qlora/README.md
+uv run uvicorn week8_agent.service:app
 ```
 
 API calls cost money. Each project README states which models it calls and roughly what one run costs.

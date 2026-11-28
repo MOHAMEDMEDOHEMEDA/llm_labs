@@ -8,6 +8,8 @@ authors = [{ name = "Islam Moussa" }]
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.12",
+    "fastapi",
+    "uvicorn",
     "gradio>=6.0",
     "httpx>=0.27",
     "openai>=3.0,<4",
@@ -39,11 +41,15 @@ packages = [
     "week2-flightai/src/week2_flightai",
     "week3-minutes/src/week3_minutes",
     "week4-codeport/src/week4_codeport",
+    "week5-rag/src/week5_rag",
+    "week6-tuning/src/week6_tuning",
+    "week7-qlora/src/week7_qlora",
+    "week8-agent/src/week8_agent",
 ]
 exclude = ["labkit/tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["labkit/tests", "week1-brochure/tests", "week2-flightai/tests", "week3-minutes/tests", "week4-codeport/tests"]
+testpaths = ["labkit/tests", "week1-brochure/tests", "week2-flightai/tests", "week3-minutes/tests", "week4-codeport/tests", "week5-rag/tests", "week6-tuning/tests", "week7-qlora/tests", "week8-agent/tests"]
 asyncio_mode = "auto"
 addopts = "--import-mode=importlib"
 
@@ -60,7 +66,7 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["labkit", "week1_brochure", "week2_flightai", "week3_minutes", "week4_codeport"]
+known-first-party = ["labkit", "week1_brochure", "week2_flightai", "week3_minutes", "week4_codeport", "week5_rag", "week6_tuning", "week7_qlora", "week8_agent"]
 
 [tool.ruff.lint.per-file-ignores]
 "*.ipynb" = ["E501"]

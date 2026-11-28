@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!LICENSE
+!LICENSES/
+!LICENSES/**
+!README.md
+!labkit/
+!labkit/*.py
+!week*/
+!week*/src/
+!week*/src/**
