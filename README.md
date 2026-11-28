@@ -11,6 +11,8 @@ This repo is the learning track. The capstone, an **iOS app backed by an LLM ser
 > GitHub: [@MOHAMEDMEDOHEMEDA](https://github.com/MOHAMEDMEDOHEMEDA)
 ---
 
+**Learning these from scratch?** Follow the [step-by-step rebuild guide](docs/LEARN.md) for worked examples, practice tasks and self-checks across all eight labs.
+
 ## Projects
 
 | Week | Topic | Project | Beyond the course | Status |
